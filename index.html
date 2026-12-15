@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>模拟公告栏 · Notice Monitor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f4;color:#182f35;font:16px/1.75 system-ui,sans-serif}
+main{width:min(90%,720px);margin:10vh auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font:bold 13px monospace;letter-spacing:1px;color:#136254}
+small{background:#ffedc5;color:#754400;padding:6px 10px;border-radius:5px}
+h1{margin:32px 0 0;font-size:clamp(30px,5vw,44px)}
+p,footer{color:#52696d;font-size:14px}
+p{margin:6px 0 32px}
+section{border-top:3px solid #136254;background:white}
+article{padding:22px;border-bottom:1px solid #d9e3de}
+a{color:#16493f;text-underline-offset:5px}
+.notice{display:flex;justify-content:space-between;gap:5px 18px;flex-wrap:wrap;font-weight:650;text-decoration:none}
+.notice:after{content:attr(data-date);font:14px/2 monospace;color:#536d65}
+a:hover{text-decoration:underline}
+article:target{background:#e4f3ec}
+aside{display:none;margin-top:16px;font-size:15px}
+article:target aside{display:block}
+footer{margin-top:18px;font-size:13px}
+</style>
+</head>
+<body>
+<main id="top">
+<header>NOTICE MONITOR <small>模拟数据</small></header>
+<h1>测试公告栏</h1>
+<p>本页用于测试公告采集，所有内容均为虚构。点击标题可查看详情。</p>
+<section aria-label="公告列表">
+<!-- 新增公告时复制整个 article，修改 id、href、日期、标题和正文。id 与 href 的编号必须一致且唯一。 -->
+<article id="n002">
+  <a class="notice" href="#n002" data-date="2026-12-15">模拟考试报名通道已开放</a>
+  <aside>这是第二条测试公告。报名通道仅供演示，不接受实际报名。 <a href="#top">收起</a></aside>
+</article>
+<article id="n001">
+  <a class="notice" href="#n001" data-date="2026-12-14">模拟考试日程公布</a>
+  <aside>这是第一条测试公告，用于检查采集器能否识别旧记录。 <a href="#top">收起</a></aside>
+</article>
+</section>
+<footer>仅供采集测试使用 · 非官方通知</footer>
+</main>
+</body>
+</html>
